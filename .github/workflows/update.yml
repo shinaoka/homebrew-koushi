@@ -1,0 +1,30 @@
+name: Update the cask
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cask
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Follow the latest stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result="$(scripts/update-cask.sh)"
+          echo "$result"
+          if [ "$result" != "unchanged" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "koushi ${result#updated }"
+            git push
+          fi
