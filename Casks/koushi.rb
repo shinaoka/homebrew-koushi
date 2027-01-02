@@ -1,6 +1,6 @@
 cask "koushi" do
-  version "0.42.6"
-  sha256 "1bfb20b63bff009c71794a90eb7884025c31fa70fc331ca0e55ad9e786749225"
+  version "0.42.7"
+  sha256 "06da573d2d18f93212b630b564eb54fe3206946ecb52f1ae2b98030d6ce361e7"
 
   url "https://github.com/shinaoka/koushi-matrix/releases/download/v#{version}/Koushi-macos-arm64.dmg"
   name "Koushi"
